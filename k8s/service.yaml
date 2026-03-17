@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ml-inference-svc
+spec:
+  selector:
+    app: ml-inference   # Routes traffic to all pods with this label
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: LoadBalancer
